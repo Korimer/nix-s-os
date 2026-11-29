@@ -95,7 +95,7 @@
         offline_credentials_expiration = 365
 
         [domain/engr.colostate.edu]
-        override_shell = /run/current-system/sw/bin/zsh
+        default_shell = ${lib.getExe config.users.defaultUserShell}
         override_homedir = /home/%u
         krb5_store_password_if_offline = true
         cache_credentials = true

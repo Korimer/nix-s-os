@@ -1,4 +1,4 @@
-{ presets, ... }:
+{ pkgs, ... }:
 {
   users.groups.korimer = {};
   users.users.korimer = {
@@ -8,5 +8,6 @@
     extraGroups = [ "wheel" "networkmanager" "audio"];
     description = "the goat";
     password = "lol"; # oh noooo bro my password is exposed
+    shell = pkgs.nushell;
   };
 }
