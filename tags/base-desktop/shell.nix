@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, self, ... }:
 {
-  users.defaultUserShell = pkgs.nushell;
+  users.defaultUserShell = self.packages.posix-nu;
 }
