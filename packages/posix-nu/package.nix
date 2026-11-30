@@ -1,11 +1,7 @@
 let
-  posix-nu = { lib, dash, nushell, runCommandCC }:
-    runCommandCC "posix-nu"
-      {
-        passthru.shellPath = "/bin/posix-nu";
-        meta.mainProgram = "posix-nu";
-      }
-      ''
+  posix-nu = { lib, bashInteractive, nushell, runCommandCC, symlinkJoin }:
+    let
+      launcher = runCommandCC "posix-nu-launcher" { } ''
         mkdir -p $out/bin
         cat > posix-nu.c <<'EOF'
         #include <stdio.h>
@@ -25,9 +21,16 @@ let
           return 127;
         }
         EOF
-        $CC -O2 -DNU='"${lib.getExe nushell}"' -DSH='"${lib.getExe dash}"' \
+        $CC -O2 -DNU='"${lib.getExe nushell}"' -DSH='"${bashInteractive}/bin/bash"' \
           posix-nu.c -o $out/bin/posix-nu
       '';
+    in
+    symlinkJoin {
+      name = "posix-nu";
+      paths = [ launcher nushell ];
+      passthru.shellPath = "/bin/posix-nu";
+      meta.mainProgram = "posix-nu";
+    };
 in
 {
   perSystem = { pkgs, ... }: {
