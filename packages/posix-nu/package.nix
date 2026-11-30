@@ -1,7 +1,10 @@
 let
-  posix-nu = { lib, bashInteractive, nushell, runCommandCC }:
+  posix-nu = { lib, dash, nushell, runCommandCC }:
     runCommandCC "posix-nu"
-      { passthru.shellPath = "/bin/posix-nu"; }
+      {
+        passthru.shellPath = "/bin/posix-nu";
+        meta.mainProgram = "posix-nu";
+      }
       ''
         mkdir -p $out/bin
         cat > posix-nu.c <<'EOF'
@@ -22,7 +25,7 @@ let
           return 127;
         }
         EOF
-        $CC -O2 -DNU='"${lib.getExe nushell}"' -DSH='"${bashInteractive}/bin/bash"' \
+        $CC -O2 -DNU='"${lib.getExe nushell}"' -DSH='"${lib.getExe dash}"' \
           posix-nu.c -o $out/bin/posix-nu
       '';
 in

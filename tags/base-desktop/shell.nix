@@ -1,4 +1,4 @@
 { pkgs, self, ... }:
 {
-  users.defaultUserShell = self.packages.posix-nu;
+  users.defaultUserShell = self.packages.${pkgs.stdenv.hostPlatform.system}.posix-nu;
 }
