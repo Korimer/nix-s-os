@@ -1,5 +1,5 @@
 let
-  posix-nu = { lib, bashInteractive, nushell, runCommandCC, symlinkJoin }:
+  posix-nu = { lib, dash, nushell, runCommandCC, symlinkJoin }:
     let
       launcher = runCommandCC "posix-nu-launcher" { } ''
         mkdir -p $out/bin
@@ -21,7 +21,7 @@ let
           return 127;
         }
         EOF
-        $CC -O2 -DNU='"${lib.getExe nushell}"' -DSH='"${bashInteractive}/bin/bash"' \
+        $CC -O2 -DNU='"${lib.getExe nushell}"' -DSH='"${lib.getExe dash}"' \
           posix-nu.c -o $out/bin/posix-nu
       '';
     in
