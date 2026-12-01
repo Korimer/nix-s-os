@@ -1,5 +1,12 @@
 let
-  posix-nu = { lib, dash, nushell, runCommandCC, symlinkJoin }:
+  posix-nu = {
+    nushell,
+    dash,
+    fallbackShell ? dash,
+    lib,
+    runCommandCC,
+    symlinkJoin
+  }:
     let
       launcher = runCommandCC "posix-nu-launcher" { } ''
         mkdir -p $out/bin
@@ -8,20 +15,19 @@ let
         #include <unistd.h>
 
         int main(int argc, char **argv) {
-          /* no arguments + a terminal = interactive session */
+          /* Assume interactive if no arguments are provided and is running in a terminal */
           if (argc == 1 && isatty(0) && isatty(1)) {
             int login = argv[0][0] == '-';
-            char *nu_argv[] = { "nu", login ? "--login" : NULL, NULL };
+            char *nu_argv[] = { NU, login ? "--login" : NULL, NULL };
             execv(NU, nu_argv);
-            /* exec failed: fall through to bash so you're never locked out */
           }
-          /* anything else (-c, scripts, pipes, ssh commands): real bash, same argv */
+          /* Otherwise, assume posix compliance is necessary */
           execv(SH, argv);
           perror("posix-nu");
           return 127;
         }
         EOF
-        $CC -O2 -DNU='"${lib.getExe nushell}"' -DSH='"${lib.getExe dash}"' \
+        $CC -O2 -DNU='"${lib.getExe nushell}"' -DSH='"${lib.getExe fallbackShell}"' \
           posix-nu.c -o $out/bin/posix-nu
       '';
     in
