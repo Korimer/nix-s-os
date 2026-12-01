@@ -1,6 +1,11 @@
 { flake-file.inputs = {
 
+  # Low-Level
   bootvine.url = "git+https://codeberg.org/wvhulle/bootvine";
+  nix-cachyos-kernel = {
+    url = "github:xddxdd/nix-cachyos-kernel/release";
+    inputs.nixpkgs.autoFollow = false; # Nukes the cache otherwise
+  };
 
   #flake-parts modules
   flake-parts.url = "github:hercules-ci/flake-parts";
