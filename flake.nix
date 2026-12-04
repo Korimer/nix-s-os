@@ -58,7 +58,6 @@
       inputs = {
         hyprland = {
           follows = "hyprland";
-          inputs.nixpkgs.follows = "nixpkgs";
         };
         nixpkgs.follows = "nixpkgs";
       };
@@ -100,7 +99,6 @@
       inputs = {
         hyprland = {
           follows = "hyprland";
-          inputs.nixpkgs.follows = "nixpkgs";
         };
         systems.follows = "systems";
       };
@@ -110,7 +108,6 @@
       inputs = {
         hyprland = {
           follows = "hyprland";
-          inputs.nixpkgs.follows = "nixpkgs";
         };
         nixpkgs.follows = "nixpkgs";
       };
