@@ -21,6 +21,8 @@
   };
 
   environment.systemPackages = with pkgs; [
+    brightnessctl
+    pulseaudio
     papirus-icon-theme
     libnotify # Sending notifications (recieving is built-in)
     flameshot # Screenshots
