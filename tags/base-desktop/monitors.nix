@@ -10,15 +10,15 @@ let
 in
 {
   environment.systemPackages = [ pkgs.kanshi ];
-  systemd.user.services.kanshi = {
-    description = "kanshi output configuration";
-    wantedBy = [ "graphical-session.target" ];
-    partOf = [ "graphical-session.target" ];
-    requisite = [ "graphical-session.target" ];
-    after = [ "graphical-session.target" ];
-    serviceConfig = {
-      ExecStart = kanshi-with-defaults;
-      Restart = "on-failure";
+    systemd.user.services.kanshi = {
+      description = "kanshi output configuration";
+      wantedBy = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      enableDefaultPath = false;
+      serviceConfig = {
+        ExecStart = kanshi-with-defaults;
+        Restart = "on-failure";
+      };
     };
-  };
 }
