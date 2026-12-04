@@ -13,4 +13,6 @@
     enable = true;
     wrapperFeatures.gtk = true;
   };
+
+  security.polkit.enable = true;
 }
