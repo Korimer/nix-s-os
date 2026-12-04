@@ -8,18 +8,17 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; }
     flake = {
       # output inputs for easier debugging
       inputs = inputs;
+      substituters = import ./flake/_substituters.nix;
     };
     systems = systems;
     debug = true;
 
     imports = [
-      (inputs.import-tree ./modules)
-      (inputs.import-tree ./packages)
+      (inputs.import-tree ./flake)
 
       inputs.easy-hosts.flakeModule
       inputs.flake-file.flakeModules.default
       #inputs.flake-root.flakeModule.flakeModule
-      ./inputs.nix
     ];
 
     easy-hosts = {
@@ -33,10 +32,4 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; }
       shared.specialArgs = { presets = modules.presets; };
     };
 
-    flake-file = {
-      auto-follow.enable = true;
-      outputs = ''
-        inputs: import ./make-flake.nix inputs
-      '';
-    };
   }
