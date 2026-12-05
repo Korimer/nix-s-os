@@ -1,5 +1,5 @@
 { presets, ... }:
 {
-  imports = [ presets.sway-desktop ];
+  imports = [ presets.mango-desktop ];
 }
 
