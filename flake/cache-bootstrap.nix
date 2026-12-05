@@ -3,6 +3,9 @@ let
 in
 {
   perSystem = { pkgs, lib, ... }: let 
+    varsToKeep = lib.concatStringsSep "," [
+      "NIX_CONFIG" "NH_BYPASS_ROOT_CHECK" "NH_FLAKE"
+    ];
     bootstrap-cache = pkgs.writeShellApplication {
       name = "bootstrap-cache";
       runtimeInputs = [ pkgs.nh ];
@@ -12,7 +15,7 @@ in
         extra-trusted-public-keys = ${lib.concatStringsSep " " nixConfig.extra-trusted-public-keys}
         "
         export NH_BYPASS_ROOT_CHECK=true
-        exec sudo --preserve-env=NIX_CONFIG,NH_BYPASS_ROOT_CHECK nh os "$@"
+        exec sudo --preserve-env=${varsToKeep} nh os "$@"
       '';
     };
   
