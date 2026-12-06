@@ -56,9 +56,7 @@
     hypr-dynamic-cursors = {
       url = "github:VirtCode/hypr-dynamic-cursors";
       inputs = {
-        hyprland = {
-          follows = "hyprland";
-        };
+        hyprland.follows = "hyprland";
         nixpkgs.follows = "nixpkgs";
       };
     };
@@ -97,18 +95,14 @@
     hyprspace = {
       url = "github:KZDKM/Hyprspace";
       inputs = {
-        hyprland = {
-          follows = "hyprland";
-        };
+        hyprland.follows = "hyprland";
         systems.follows = "systems";
       };
     };
     hyprsplit = {
       url = "github:shezdy/hyprsplit";
       inputs = {
-        hyprland = {
-          follows = "hyprland";
-        };
+        hyprland.follows = "hyprland";
         nixpkgs.follows = "nixpkgs";
       };
     };

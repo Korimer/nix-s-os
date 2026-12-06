@@ -2,6 +2,7 @@
   tags = [
     "base-desktop"
     "users/korimer"
+    "users/leaves"
     "features/nvidia"
     "features/gaming"
     "features/syncthing-client"
