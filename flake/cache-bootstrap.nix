@@ -1,3 +1,4 @@
+{ config, ... }:
 let
   nixConfig = import ./_substituters.nix;
 in
@@ -8,9 +9,10 @@ in
     ];
     bootstrap-cache = pkgs.writeShellApplication {
       name = "bootstrap-cache";
-      runtimeInputs = [ pkgs.nh ];
+      runtimeInputs = [ pkgs.nh config.nix.package ];
       text = ''
         export NIX_CONFIG="''${NIX_CONFIG:-}
+        experimental-features = ${lib.concatStringsSep " " config.nix.settings.experimental-features}
         extra-substituters = ${lib.concatStringsSep " " nixConfig.extra-substituters}
         extra-trusted-public-keys = ${lib.concatStringsSep " " nixConfig.extra-trusted-public-keys}
         "
@@ -21,6 +23,6 @@ in
   
   in
   {
-    apps.bootstrap-cache = { type = "app"; program = lib.getExe bootstrap-cache; };
+    apps.bootstrap-build = { type = "app"; program = lib.getExe bootstrap-cache; };
   };
 }
