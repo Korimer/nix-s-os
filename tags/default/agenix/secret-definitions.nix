@@ -16,11 +16,11 @@ let
     |> lib.mapAttrs' toAgeFile;
 in
 {
-  options.my.secretGroups = lib.mkOption {
-    type = lib.types.listOf lib.types.str;
-    default = [];
-    description = "Sets of secrets to import.";
-  };
+  #options.my.secretGroups = lib.mkOption {
+  #  type = lib.types.listOf lib.types.str;
+  #  default = [];
+  #  description = "Sets of secrets to import.";
+  #};
 
-  config.age.secrets = secrets;
+  #config.age.secrets = secrets;
 }

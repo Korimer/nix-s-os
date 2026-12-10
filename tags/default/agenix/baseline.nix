@@ -1,8 +1,8 @@
 { inputs, pkgs, ... }:
 {
-  imports = [ inputs.agenix.nixosModules.default ];
+  #imports = [ inputs.agenix.nixosModules.default ];
 
-  age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  #age.identityPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
 
-  environment.systemPackages = [ pkgs.ragenix ];
+  #environment.systemPackages = [ pkgs.ragenix ];
 }

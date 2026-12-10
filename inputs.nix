@@ -14,6 +14,11 @@
   agenix.url = "github:ryantm/agenix";
   flake-file.url = "github:denful/flake-file";
   import-tree.url = "github:denful/import-tree";
+  agenix-rekey = {
+    url = "github:oddlama/agenix-rekey";
+     # follows is important to prevent hash mismatches
+    inputs.nixpkgs.follows = "nixpkgs";
+  };
 
   #nixos modules
   flatpak.url = "github:gmodena/nix-flatpak";
