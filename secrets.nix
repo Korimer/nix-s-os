@@ -1,7 +1,6 @@
 let
-
   secretPath = ./resources/secrets;
-  secretPathLiteral = "./resources/secrets";
+  secretPathLiteral = "resources/secrets";
   secretGroups = secretPath
     |> builtins.readDir
     |> builtins.attrNames

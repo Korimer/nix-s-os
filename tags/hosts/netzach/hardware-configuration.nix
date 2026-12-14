@@ -24,9 +24,9 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/23c96235-9c75-4402-921b-f7a0b82a5ea2"; }
+  swapDevices = [ { device = "/dev/disk/by-uuid/23c96235-9c75-4402-921b-f7a0b82a5ea2"; }
     ];
+  boot.resumeDevice = "/dev/disk/by-uuid/23c96235-9c75-4402-921b-f7a0b82a5ea2";
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
