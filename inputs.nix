@@ -35,8 +35,10 @@
   #normal software
   mango.url = "github:mangowm/mango";
   niri-flake.url = "github:epireyn/niri-flake";
-  nfsm-flake.url = "github:gvolpe/nfsm";
   piri.url = "github:Asthestarsfalll/piri";
+
+  # Honorary mental illness (niri fullscreen manager)
+  nfsm-flake.url = "github:gvolpe/nfsm";
 
   #Mental illness
   hyprland = {
