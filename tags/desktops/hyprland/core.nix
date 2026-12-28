@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, presets, ... }:
 let
   
   mkPlugin = flake: plugname: inputs.${flake}.packages.${pkgs.stdenv.hostPlatform.system}.${plugname};
@@ -24,6 +24,8 @@ let
   hyprPkg = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
+  imports = [ presets.wayland-desktop ];
+
   nixpkgs.overlays = with inputs.hyprland.overlays; [
     hyprland-packages
     hyprland-extras

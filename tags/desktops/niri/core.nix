@@ -1,6 +1,7 @@
-{ inputs, pkgs, lib, self, ... }:
+{ inputs, pkgs, lib, self, presets, ... }:
 {
   imports = [
+    presets.wayland-desktop
     inputs.niri-flake.nixosModules.binary-cache
     inputs.niri-flake.nixosModules.niri
     inputs.piri.nixosModules.default

@@ -1268,6 +1268,7 @@
         "nixpkgs": "nixpkgs_3",
         "nnwg": "nnwg",
         "piri": "piri",
+        "somewm": "somewm",
         "stablepkgs": "stablepkgs",
         "systems": "systems",
         "triad": "triad",
@@ -1317,6 +1318,26 @@
       "original": {
         "owner": "wlrfx",
         "repo": "scenefx",
+        "type": "github"
+      }
+    },
+    "somewm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798487601,
+        "narHash": "sha256-i44Y7zmwSlLPZ2OdSQxqxW60o8eHI1GdEL+wkumS5tc=",
+        "owner": "trip-zip",
+        "repo": "somewm",
+        "rev": "b8cf9e8b7c066da649978af5a109f4bc97065fb4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "trip-zip",
+        "repo": "somewm",
         "type": "github"
       }
     },

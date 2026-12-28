@@ -169,6 +169,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     self = { };
+    somewm = {
+      url = "github:trip-zip/somewm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     stablepkgs = {
       url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
     };
@@ -178,7 +182,6 @@
     triad = {
       url = "github:greenm01/triad";
       flake = false;
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     vpn-confinement = {
       url = "github:Maroka-chan/VPN-Confinement";

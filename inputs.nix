@@ -32,12 +32,15 @@
   korimer-waybar.url = "github:Korimer/Waybar-Config";
   nix-index-database.url = "github:nix-community/nix-index-database"; # comma
 
-  #normal software
+  #normal software (desktops/wms)
   mango.url = "github:mangowm/mango";
   niri-flake.url = "github:epireyn/niri-flake";
   piri.url = "github:Asthestarsfalll/piri";
+  somewm.url = "github:trip-zip/somewm";
   triad = {
     url = "github:greenm01/triad";
+    # technically true
+    # but false lets us edit it in-place
     flake = false;
   };
 

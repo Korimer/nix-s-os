@@ -27,6 +27,12 @@ let
     (final: prev: {
       passthru.providedSessions = [ "river-triad" ];
     });
+
+  managerLoopWithEnvironment = pkgs.writeShellScript "triad-manager-loop-systemd" ''
+    systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE
+    systemctl --user --no-block restart wayle.service
+    exec ${triadpkgs.managerLoop}/bin/triad-manager-loop
+  '';
 in
 {
   environment.systemPackages = [
@@ -36,4 +42,6 @@ in
   ];
 
   services.displayManager.sessionPackages = [ triadSessionPatch ];
+
+  environment.sessionVariables.TRIAD_MANAGER_LOOP = "${managerLoopWithEnvironment}";
 }

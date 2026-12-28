@@ -2,9 +2,9 @@
 let
   kanshi-with-defaults = pkgs.writeShellScript "kanshi-with-default-conf" ''
     if [ -f "''${XDG_CONFIG_HOME:-$HOME/.config}/kanshi/config" ]; then
-      exec ${pkgs.kanshi}/bin/kanshi
+      exec kanshi
     else
-      exec ${pkgs.kanshi}/bin/kanshi -c /etc/kanshi/config
+      exec kanshi -c /etc/kanshi/config
     fi
   '';
 in
