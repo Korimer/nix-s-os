@@ -36,6 +36,10 @@
   mango.url = "github:mangowm/mango";
   niri-flake.url = "github:epireyn/niri-flake";
   piri.url = "github:Asthestarsfalll/piri";
+  river-next = {
+    url = "github:dmkhitaryan/river-next-nix-module";
+    flake = false;
+  };
 
   # Honorary mental illness (niri fullscreen manager)
   nfsm-flake.url = "github:gvolpe/nfsm";

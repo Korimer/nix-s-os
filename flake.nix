@@ -170,6 +170,10 @@
       url = "github:Asthestarsfalll/piri";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    river-next = {
+      url = "github:dmkhitaryan/river-next-nix-module";
+      flake = false;
+    };
     self = { };
     stablepkgs = {
       url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
