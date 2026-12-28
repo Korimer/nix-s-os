@@ -18,7 +18,6 @@ inputs.flake-parts.lib.mkFlake { inherit inputs; }
       ./inputs.nix
 
       inputs.easy-hosts.flakeModule
-      inputs.flake-file.flakeModules.default
       inputs.agenix-rekey.flakeModule
       #inputs.flake-root.flakeModule.flakeModule
     ];

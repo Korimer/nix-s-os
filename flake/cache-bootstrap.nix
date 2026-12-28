@@ -6,6 +6,7 @@ in
   perSystem = { pkgs, lib, ... }: let 
     varsToKeep = lib.concatStringsSep "," [
       "NIX_CONFIG" "NH_BYPASS_ROOT_CHECK" "NH_FLAKE"
+      "SSH_ASKPASS" "SSH_AUTH_SOCK"
     ];
     bootstrap-cache = pkgs.writeShellApplication {
       name = "bootstrap-cache";

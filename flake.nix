@@ -7,10 +7,12 @@
     extra-substituters = [
       "https://cache.lantian.pub/lantian"
       "https://hyprland.cachix.org"
+      "https://cache.xinux.uz"
     ];
     extra-trusted-public-keys = [
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
     ];
   };
 
@@ -143,10 +145,6 @@
       url = "github:epireyn/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nix-auto-follow = {
-      url = "github:fzakaria/nix-auto-follow";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-cachyos-kernel = {
       url = "github:xddxdd/nix-cachyos-kernel/release";
       inputs.flake-parts.follows = "flake-parts";
@@ -170,16 +168,17 @@
       url = "github:Asthestarsfalll/piri";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    river-next = {
-      url = "github:dmkhitaryan/river-next-nix-module";
-      flake = false;
-    };
     self = { };
     stablepkgs = {
       url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.xz";
     };
     systems = {
       url = "github:nix-systems/default";
+    };
+    triad = {
+      url = "github:greenm01/triad";
+      flake = false;
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     vpn-confinement = {
       url = "github:Maroka-chan/VPN-Confinement";

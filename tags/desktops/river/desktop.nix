@@ -1,32 +1,39 @@
 { pkgs, inputs, ... }:
 let
-  # Nixpkgs PR https://github.com/NixOS/nixpkgs/pull/602184
-  src = builtins.fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/4008240a86978e4389506aa0dff4897dcaaed56e.tar.gz";
-    sha256 = "sha256-aa/G11K/kM74VwETN7yxHGWcm2sxZGi6bYlDlvvlbfk=";
-  };
- 
-  newRiverModules = "${src}/nixos/modules/programs/wayland";
+  # Triad package is broken thanks to requiredNimVersion (lol)
+  triadSrc = pkgs.applyPatches (let
+    in {
+    name = "triad-src";
+    src = inputs.triad;
+    postPatch = ''
+      sed -i '/requiredNimVersion/d' flake.nix
+      # Why the hell do you have shells as an explicit input bruh
+      sed -i '/pkgs.noctalia-shell/d' flake.nix
+      sed -i '/dankShell/d' flake.nix
+      '';
+  });
 
-  # Window manager isnt yet packaged
-  triad = "${inputs.river-next}/window-managers/triad/package.nix";
+  # because modules depend on pkgs, but we patch with pkgs above
+  # And you need to import modules...
+  # Referencing nixosModules causes this to explode
+  triadpkgs = ((import "${triadSrc}/flake.nix").outputs {
+    self = null;
+    nixpkgs = inputs.nixpkgs;
+  }).packages.${pkgs.stdenv.hostPlatform.system};
+  # Luckily, since version is external packages don't care about version, this is safe!
+
+  # They forgor :skull: to advertise the session they created
+  triadSessionPatch = triadpkgs.triadSession.overrideAttrs
+    (final: prev: {
+      passthru.providedSessions = [ "river-triad" ];
+    });
 in
 {
-  # Grab the new river pr early
-  disabledModules = [
-    "programs/wayland/river.nix"
-    "programs/wayland/river-classic.nix"
-  ];
- 
-  imports = [
-    "${newRiverModules}/river.nix"
-    "${newRiverModules}/river-classic.nix"
+  environment.systemPackages = [
+    pkgs.river
+    triadpkgs.triad
+    triadSessionPatch
   ];
 
-  # Actual river conf
-  programs.river = {
-    enable = true;
-    xwayland.enable = true;
-    windowManager = pkgs.callPackage triad {};
-  };
+  services.displayManager.sessionPackages = [ triadSessionPatch ];
 }

@@ -1,10 +1,10 @@
 { inputs, lib, ... }:
 {
   imports = [
-    inputs.flake-file.flakeModules.nix-auto-follow
+    inputs.flake-file.flakeModules.default
+    inputs.flake-file.flakeModules.auto-follow # not to be confused with nix-auto-follow
   ];
   flake-file = {
-    auto-follow.enable = true;
     nixConfig = import ./_substituters.nix;
     outputs = ''
       inputs: import ./make-flake.nix inputs

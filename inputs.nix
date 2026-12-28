@@ -36,8 +36,8 @@
   mango.url = "github:mangowm/mango";
   niri-flake.url = "github:epireyn/niri-flake";
   piri.url = "github:Asthestarsfalll/piri";
-  river-next = {
-    url = "github:dmkhitaryan/river-next-nix-module";
+  triad = {
+    url = "github:greenm01/triad";
     flake = false;
   };
 

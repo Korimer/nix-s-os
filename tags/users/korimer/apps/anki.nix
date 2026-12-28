@@ -1,5 +1,13 @@
 { pkgs, ... }:
 let
+  # Nixpkgs PR https://github.com/NixOS/nixpkgs/pull/607184
+  patchedAnkiSrc = fetchTarball {
+    url = "https://github.com/NixOS/nixpkgs/archive/7ffb86c29b55430fc4fe5517edfc0b6a67643c7b.tar.gz";
+    sha256 = "sha256-uLbaJd5yrgaGE+GDp1x2v9DSW2+eu05gY+opXDzuOqE=";
+  };
+ 
+  patchedAnki = pkgs.callPackage "${patchedAnkiSrc}/pkgs/by-name/an/anki/package.nix" { };
+
   recolor = pkgs.ankiAddons.recolor.withConfig {
     config = {
       colors = {
@@ -78,6 +86,6 @@ let
 in
 {
   environment.systemPackages = [
-    myAnki
+    (myAnki.override { anki = patchedAnki; })
   ];
 }
