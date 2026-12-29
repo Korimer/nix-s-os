@@ -1,6 +1,6 @@
 {
   tags = [
-    "base-desktop"
+    "desktops/default"
     "desktops/mango"
     "desktops/qtile"
     "features/syncthing-client"

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, ...}:
 let
   kanshi-with-defaults = pkgs.writeShellScript "kanshi-with-default-conf" ''
     if [ -f "''${XDG_CONFIG_HOME:-$HOME/.config}/kanshi/config" ]; then
@@ -9,11 +9,14 @@ let
   '';
 in
 {
+  environment.systemPackages = [ pkgs.kanshi ];
+
   systemd.user.services.kanshi = {
     description = "kanshi output management";
     partOf = [ "graphical-session.target" ];
     after = [ "graphical-session.target" ];
     wantedBy = [ "graphical-session.target" ];
+    path = [ pkgs.kanshi ];
     serviceConfig = {
       ExecStart = kanshi-with-defaults;
       Restart = "on-failure";

@@ -1,6 +1,6 @@
 {
   tags = [
-    "base-desktop"
+    "desktops/default"
     "users/korimer"
     "features/vpn/csu"
     "features/vpn/proton"

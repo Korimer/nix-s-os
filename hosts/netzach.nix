@@ -1,6 +1,6 @@
 {
   tags = [
-    "base-desktop"
+    "desktops/default"
     "desktops/river"
     "users/korimer"
     "users/leaves"
