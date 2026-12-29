@@ -4,6 +4,9 @@
   programs.wayfire = {
     enable = true;
     xwayland.enable = true;
-    plugins = builtins.attrValues pkgs.wayfirePlugins;
+    plugins = with pkgs.wayfirePlugins; [
+      wcm
+      wayfire-plugins-extra
+    ];
   };
 }
