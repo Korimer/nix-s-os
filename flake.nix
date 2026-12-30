@@ -8,11 +8,13 @@
       "https://cache.lantian.pub/lantian"
       "https://hyprland.cachix.org"
       "https://cache.xinux.uz"
+      "https://cache.manic.systems"
     ];
     extra-trusted-public-keys = [
       "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "cache.xinux.uz:BXCrtqejFjWzWEB9YuGB7X2MV4ttBur1N8BkwQRdH+0="
+      "cache.manic.systems-1:s6OZanN8Us8vRi0jVivP3qlMn0cYHBjBALKrNe5nH8s="
     ];
   };
 
@@ -140,6 +142,10 @@
         nixpkgs.follows = "nixpkgs";
         systems.follows = "systems";
       };
+    };
+    nib = {
+      url = "github:manic-systems/nib";
+      inputs.fenix.inputs.nixpkgs.follows = "nixpkgs";
     };
     niri-flake = {
       url = "github:epireyn/niri-flake";

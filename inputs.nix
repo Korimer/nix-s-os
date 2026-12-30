@@ -31,6 +31,11 @@
   helium.url = "github:vikingnope/helium-browser-nix-flake";
   korimer-waybar.url = "github:Korimer/Waybar-Config";
   nix-index-database.url = "github:nix-community/nix-index-database"; # comma
+  nib = { # an lsp counts as an app right
+    url = "github:manic-systems/nib"; 
+    inputs.nixpkgs.autoFollow = false;
+    #inputs.fenix.inputs.nixpkgs.autoFollow = false;
+  };
 
   #normal software (desktops/wms)
   mango.url = "github:mangowm/mango";

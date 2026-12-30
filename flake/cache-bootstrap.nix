@@ -8,12 +8,16 @@ in
       "NIX_CONFIG" "NH_BYPASS_ROOT_CHECK" "NH_FLAKE"
       "SSH_ASKPASS" "SSH_AUTH_SOCK"
     ];
+    experimental-features = lib.concatStringsSep " " [
+      "nix-command" "flakes" "pipe-operators"
+    ];
+    nix = if (config ? nix) && (config.nix ? package) then config.nix.package else pkgs.nix;
     bootstrap-cache = pkgs.writeShellApplication {
       name = "bootstrap-cache";
-      runtimeInputs = [ pkgs.nh config.nix.package ];
+      runtimeInputs = [ pkgs.nh nix ];
       text = ''
         export NIX_CONFIG="''${NIX_CONFIG:-}
-        experimental-features = ${lib.concatStringsSep " " config.nix.settings.experimental-features}
+        experimental-features = ${experimental-features} 
         extra-substituters = ${lib.concatStringsSep " " nixConfig.extra-substituters}
         extra-trusted-public-keys = ${lib.concatStringsSep " " nixConfig.extra-trusted-public-keys}
         "
